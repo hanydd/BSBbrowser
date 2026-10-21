@@ -17,7 +17,7 @@ from django.db import DatabaseError, connection
 from django.http import HttpRequest, HttpResponse, HttpResponseNotModified, JsonResponse
 from django.views.decorators.http import require_GET
 
-from .category_labels import CATEGORY_LABELS
+from .categories import CATEGORY_LABELS, CATEGORY_STATS_FIELDS, STATS_CATEGORY_IDS
 from .analytics import read_statistics
 from .models import Config
 
@@ -29,20 +29,6 @@ SORT_TYPE_MAP = {
     3: "userVotes",
     4: "portVideoSubmissions",
 }
-
-CATEGORY_STATS_FIELDS = (
-    "categorySumSponsor",
-    "categorySumIntro",
-    "categorySumOutro",
-    "categorySumInteraction",
-    "categorySumSelfpromo",
-    "categorySumMusicOfftopic",
-    "categorySumPreview",
-    "categorySumHighlight",
-    "categorySumFiller",
-    "categorySumExclusiveAccess",
-    "categorySumPadding",
-)
 
 CHROME_EXTENSION_ID = "eaoelafamejbnggahofapllmfhlhajdd"
 EDGE_EXTENSION_ID = "khkeolgobhdoloioehjgfpobjnmagfha"
@@ -217,6 +203,7 @@ def _fetch_top_users(sort_by: str, category_stats_enabled: bool) -> dict[str, An
     }
     if category_stats_enabled:
         result["categoryStats"] = []
+        result["categoryIds"] = list(STATS_CATEGORY_IDS)
 
     for row in rows:
         result["userNames"].append(row[0])

@@ -13,8 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check generated category view
+        run: python3 export/generate_reporting_views.py --check
+
       - name: Test snapshot operations
-        run: python3 -m unittest discover -s export -p test_reporting_snapshot.py -v
+        run: python3 -m unittest discover -s export -p 'test_*.py' -v
 
       - name: bsb-browser
         run: echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/bsb-browser" >> "$GITHUB_ENV"
